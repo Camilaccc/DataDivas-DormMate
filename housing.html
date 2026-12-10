@@ -21,47 +21,6 @@
             text-decoration: none;
         }
 
-        /* Navigation */
-        .navbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            padding: 15px 5%;
-            background: white;
-            border-bottom: 3px solid #d6ad45;
-        }
-
-        .university-name {
-            font-size: 21px;
-            font-weight: bold;
-        }
-
-        .logo {
-            display: inline-block;
-            background: #102b50;
-            color: white;
-            padding: 5px 12px;
-            margin-right: 8px;
-            border-radius: 4px;
-        }
-
-        .navbar nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 18px;
-        }
-
-        .navbar nav a {
-            color: #102b50;
-            font-weight: bold;
-        }
-
-        .navbar nav a:hover,
-        .navbar nav a.active {
-            color: #b18a25;
-        }
-
         /* Hero section */
         .hero {
             min-height: 300px;
@@ -69,13 +28,7 @@
             align-items: center;
             padding: 45px 7%;
             color: white;
-            background:
-                linear-gradient(90deg,
-                rgba(9, 35, 70, 0.96),
-                rgba(9, 35, 70, 0.65),
-                rgba(9, 35, 70, 0.15)),
-                url("images/pexels-mohamed-b-2151113020-31624515.jpg")
-                center/cover no-repeat;
+            background: linear-gradient(120deg, #111c49, #234b78);
         }
 
         .hero-content {
@@ -187,7 +140,7 @@
             background: #234b78;
         }
 
-        /* Dorm Mate introduction */
+        /* DormMate introduction */
         .dormmate-grid {
             display: grid;
             grid-template-columns: 1fr 1.4fr;
@@ -280,28 +233,24 @@
                 padding: 35px 6%;
             }
         }
+        .housing-grid, .dormmate-grid { grid-template-columns: minmax(0, 1fr); max-width: 800px; margin-inline: auto; }
+        .housing-grid > div, .dormmate-grid > div { background: white; border: 1px solid #dbe4ee; padding: clamp(20px, 4vw, 36px); border-radius: 12px; }
     </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
     <!-- Navigation bar -->
-    <header class="navbar">
-        <div class="university-name">
-            <span class="logo">OBU</span>
-            Ocean Bay University
-        </div>
-
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="#">About</a>
-            <a href="#">Admissions</a>
-            <a href="#">Academics</a>
-            <a href="#">Students</a>
-            <a href="housing.html" class="active">Housing</a>
-            <a href="edit-profile.html">Dorm Mate</a>
-        </nav>
-    </header>
+    <header class="site-header">
+    <a class="site-brand" href="index.html"><span class="site-logo">OBU</span>Ocean Bay University</a>
+    <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="housing.html" aria-current="page">Housing</a>
+        <a href="sign-up.html">DormMate</a>
+        <a href="dashboard.html">Dashboard</a>
+    </nav>
+</header>
 
     
 
@@ -385,29 +334,18 @@
                     Explore Housing
                 </a>
             </div>
-
-            <img
-                class="housing-image"
-                src="images/Serene Bedroom_ Window View & Cozy Study Nook.jpg"
-                alt="Example of a shared student dorm room"
-            >
         </div>
     </section>
 
-    <!-- What is Dorm Mate -->
+    <!-- What is DormMate -->
     <section class="section">
         <div class="dormmate-grid">
-            <img
-                class="housing-image"
-                src="images/pexels-mohamed-b-2151113020-31624515.jpg"
-                alt="Example of a university campus"
-            >
 
             <div>
-                <h2>What Is Dorm Mate?</h2>
+                <h2>What Is DormMate?</h2>
 
                 <p>
-                    Dorm Mate is OBU's roommate-matching platform,
+                    DormMate is OBU's roommate-matching platform,
                     designed to help students find compatible
                     roommates before moving into campus housing.
                 </p>
@@ -421,7 +359,7 @@
                 </p>
 
                 <a href="sign-up.html" class="button">
-                    Get Started with Dorm Mate
+                    Get Started with DormMate
                 </a>
             </div>
         </div>
@@ -446,7 +384,7 @@
             <div class="step">
                 <span class="step-number">2</span>
                 <h3>Create an Account</h3>
-                <p>Sign up for Dorm Mate and begin your student profile.</p>
+                <p>Sign up for DormMate and begin your student profile.</p>
             </div>
 
             <div class="step">
@@ -457,7 +395,7 @@
 
             <div class="step">
                 <span class="step-number">4</span>
-                <h3>Find Your Dorm Mate</h3>
+                <h3>Find Your DormMate</h3>
                 <p>Explore compatible roommates and prepare for campus life.</p>
             </div>
         </div>

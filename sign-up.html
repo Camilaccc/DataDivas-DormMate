@@ -59,7 +59,7 @@
         button {
             width: 100%;
             padding: 12px;
-            background-color: #0056b3;
+            background-color: #111c49;
             color: white;
             border: none;
             border-radius: 4px;
@@ -69,7 +69,7 @@
         }
 
         button:hover {
-            background-color: #004085;
+            background-color: #234b78;
         }
 
         /*  TOGGLE DESIGN STYLES */
@@ -80,7 +80,7 @@
         }
 
         .auth-toggle-container a {
-            color: #0056b3;
+            color: #111c49;
             text-decoration: none;
             font-weight: bold;
             margin-left: 5px;
@@ -93,22 +93,15 @@
 </head>
 
 <body>
-    <header>
-        <div class="logo-container">
-            <div class="logo-box">OBU</div>
-            <div class="logo">Ocean Bay University</div>
-        </div>
-
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="#">About</a>
-            <a href="#">Admissions</a>
-            <a href="#">Academics</a>
-            <a href="#">Students</a>
-            <a href="housing.html">Housing</a>
-            <a href="sign-up.html">DormMate</a>
-        </nav>
-    </header>
+    <header class="site-header">
+    <a class="site-brand" href="index.html"><span class="site-logo">OBU</span>Ocean Bay University</a>
+    <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="housing.html">Housing</a>
+        <a href="sign-up.html" aria-current="page">DormMate</a>
+        <a href="dashboard.html">Dashboard</a>
+    </nav>
+</header>
 
     <main>
         <div class="form-container">
@@ -117,7 +110,8 @@
             <div id="signup-section-view">
                 <h1>Welcome to DormMate!</h1>
 
-                <form id="signup-form">
+                <form method="post" id="signup-form">
+                    <p class="preview-note">Local preview. Use fictional details. Account creation and login become available after the database integration.</p>
                     <label for="username">Create Username</label>
                     <input
                         type="text"
@@ -149,12 +143,13 @@
             <div id="login-section-view" style="display: none;">
                 <h1>Log In to DormMate</h1>
 
-                <form id="login-form">
+                <form method="post" id="login-form">
+                    <p class="preview-note">This opens the demo dashboard. Use fictional details.</p>
                     <label for="login-email">School Email</label>
-                    <input type="email" id="login-email" placeholder="Enter your school email" required>
+                    <input type="email" id="login-email" name="email" autocomplete="username" placeholder="Enter your school email" required>
 
                     <label for="login-password">Password</label>
-                    <input type="password" id="login-password" placeholder="Enter your password" required>
+                    <input type="password" id="login-password" name="password" autocomplete="current-password" placeholder="Enter your password" required>
 
                     <button type="submit">Log In</button>
                 </form>
@@ -187,7 +182,7 @@
         document.getElementById("login-form")
             .addEventListener("submit", function (event) {
                 event.preventDefault();
-                window.location.href = "index.html";
+                window.location.href = "dashboard.html";
             });
 
         // ---  TOGGLE LOGIC ---
@@ -219,5 +214,6 @@
         // Boot system execution
         runToggleEngine();
     </script>
+<footer class="site-footer">© 2026 Ocean Bay University | DormMate</footer>
 </body>
 </html>

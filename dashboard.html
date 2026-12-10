@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard | DormMate</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="dashboard.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+    <a class="site-brand" href="index.html"><span class="site-logo">OBU</span>Ocean Bay University</a>
+    <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="housing.html">Housing</a>
+        <a href="sign-up.html">DormMate</a>
+        <a href="dashboard.html" aria-current="page">Dashboard</a>
+    </nav>
+</header>
+<main class="dashboard">
+  <div class="demo">
+    <span>Local demo · Fictional student accounts</span>
+    <label>View as <select id="demo-account">
+      <option value="">Choose a student</option><option value="1">Jamie Rivera</option><option value="2">Maya Chen</option>
+    </select></label>
+  </div>
+  <div class="intro"><h1 id="welcome">Your DormMate dashboard</h1><p>Find potential roommates, connect with matches, and manage your profile.</p></div>
+  <p id="status" role="status" hidden></p>
+  <div id="workspace" hidden>
+    <section>
+      <h2>Potential matches</h2>
+      <p>Suggestions compare budget, daily schedule, cleanliness, room type, and move-in dates when available.</p>
+      <div id="potential" class="cards"></div>
+    </section>
+    <section>
+      <div class="section-heading"><h2>My matches</h2><button type="button" id="refresh-matches" class="button">Refresh matches</button></div>
+      <p>Chat opens when both students express interest.</p>
+      <div id="matches" class="cards"></div>
+    </section>
+    <section id="settings">
+      <h2>Account settings</h2>
+      <form id="settings-form" class="panel settings">
+        <label>Display name <input name="name" required maxlength="60"></label>
+        <label>Monthly budget ($) <input name="budget" type="number" min="0" max="10000" required></label>
+        <label>Sleep schedule <select name="sleep"><option>Early riser</option><option>Night owl</option><option>Flexible</option></select></label>
+        <label>Cleanliness (1–5) <input name="cleanliness" type="number" min="1" max="5" required></label>
+        <button class="button">Save settings</button>
+      </form>
+    </section>
+    <section id="messages">
+      <h2>Messages</h2>
+      <div class="panel">
+        <label>Conversation <select id="peer"><option value="">Choose a match</option></select></label>
+        <p>Choose a mutual match to open a conversation.</p>
+        <div id="thread" class="thread" role="log" aria-label="Conversation messages"></div>
+        <form id="message-form" class="compose" hidden>
+          <input name="body" required maxlength="1000" placeholder="Write a message…" aria-label="Message">
+          <button class="button">Send</button>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">© 2026 Ocean Bay University | DormMate</footer>
+<template id="card-template">
+  <article class="card">
+    <div class="avatar" aria-hidden="true"></div>
+    <h3></h3>
+    <p class="preferences"></p>
+    <div class="assessment"><strong></strong><p></p></div>
+    <button class="button"></button>
+  </article>
+</template>
+</body>
+</html>
