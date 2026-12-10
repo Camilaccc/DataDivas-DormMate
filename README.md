@@ -6,7 +6,7 @@ DormMate is Ocean Bay University’s campus housing and roommate-matching capsto
 
 1. Extract the ZIP and open the `DormMate` folder in PyCharm.
 2. Run `server.py` with Python 3.10 or newer. In the PyCharm terminal, you can also run `python server.py` (or `py server.py` on Windows). The preview uses Python’s standard library and needs no packages or database credentials.
-3. Keep the server running and open **http://127.0.0.1:8000** in Chrome or Edge. If you edit a file, save it and refresh the browser. Restart the server after editing Python files.
+3. Keep the server running and open **http://127.0.0.1:8765** in Chrome or Edge. If you edit a file, save it and refresh the browser. Restart the server after editing Python files.
 4. Choose **Get started**, enter fictional details, and continue through the roommate questionnaire. On the confirmation page, click **Open dashboard preview**. The **Dashboard** navigation link also opens it directly.
 
 Use fictional information throughout. Signup, login, and questionnaire submission preview the page flow. They discard what you enter and use the dashboard’s separate demo account chooser. Dashboard settings, interests, and messages save to the local SQLite file `demo.sqlite3`, which is created on first run. To reset the demo, stop the server and rename that generated file before restarting. Keep it out of the team repository.
