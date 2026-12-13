@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DormMate Dashboard - Ocean Bay University</title>
+    <link rel="stylesheet" href="style.css">
+        <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #d4eaf7 0%, #d8f3dc 52%, #fefae0 100%);
+            background-attachment: fixed;
+        }
+        .dashboard-container {
+            max-width: 1150px;
+            margin: 40px auto;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            align-items: start;
+        }
+        .left-column,
+        .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.94);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+        .card h2 {
+            margin-top: 0;
+            color: #0056b3;
+            border-bottom: 2px solid #0056b3;
+            padding-bottom: 10px;
+        }
+        .profile-row {
+            margin-bottom: 12px;
+            font-size: 15px;
+            color: #333;
+        }
+        .match-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .match-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            position: relative;
+        }
+        .score-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #28a745;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+        .rent-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #0056b3;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+        .logout-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 10px 0 14px 0;
+        }
+        .match-tag {
+            background: #e8f4fd;
+            color: #0056b3;
+            border: 1px solid #b8daff;
+            padding: 3px 9px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .connect-btn {
+            display: inline-block;
+            margin-top: 8px;
+            background: #0056b3;
+            color: white;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+        .connect-btn:hover {
+            background: #003d82;
+        }
+        #housing-map {
+            height: 300px;
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+            z-index: 1;
+        }
+        .doc-item, .event-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f4f8fb;
+            border: 1px solid #dce6ef;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-top: 8px;
+            font-size: 13px;
+        }
+        .mini-input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 13px;
+        }
+                    .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #0056b3;
+        }
+        .cal-nav-btn {
+            background: #e8f4fd;
+            border: 1px solid #b8daff;
+            color: #0056b3;
+            border-radius: 4px;
+            padding: 3px 9px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .cal-nav-btn:hover {
+            background: #d0e8fb;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        .cal-weekday {
+            font-size: 11px;
+            font-weight: bold;
+            color: #666;
+            padding-bottom: 4px;
+        }
+        .cal-day {
+            padding: 6px 0;
+            font-size: 12px;
+            border-radius: 5px;
+            background: #f4f8fb;
+            cursor: pointer;
+            border: 1px solid transparent;
+            position: relative;
+        }
+        .cal-day:hover {
+            border-color: #0056b3;
+        }
+        .cal-day.empty {
+            background: transparent;
+            cursor: default;
+            border: none;
+        }
+        .cal-day.today {
+            border-color: #0056b3;
+            font-weight: bold;
+            color: #0056b3;
+        }
+        .cal-day.has-event {
+            background: #d8f3dc;
+            color: #1b4332;
+            font-weight: bold;
+            border-color: #95d5b2;
+        }
+        .cal-day.selected {
+            background: #0056b3;
+            color: white;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header style="display: flex; justify-content: space-between; align-items: center;">
+        <div class="logo-container" style="display: flex; align-items: center; gap: 12px;">
+            <img src="DormMate.png" alt="DormMate Logo" style="height: 48px; width: auto; border-radius: 6px; background: white; padding: 3px;">
+            <div>
+                <div class="logo">DormMate</div>
+                <div style="font-size: 12px; opacity: 0.9;">Ocean Bay University</div>
+            </div>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="housing.html">Housing Info</a>
+            <a href="edit-profile.html">Edit Profile</a>
+            <button class="logout-btn" onclick="logout()">Log Out</button>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+        <!-- Left Column: Profile + Documents/Uploads + Calendar -->
+        <div class="left-column">
+            <section class="card">
+                <h2 id="profile-name">Loading Profile...</h2>
+                <div class="profile-row"><strong>Student ID:</strong> <span id="p-id"></span></div>
+                <div class="profile-row"><strong>Major:</strong> <span id="p-major"></span></div>
+                <div class="profile-row"><strong>Academic Year:</strong> <span id="p-year"></span></div>
+                <div class="profile-row"><strong>Age / Gender:</strong> <span id="p-demo"></span></div>
+                <div class="profile-row"><strong>Room Preference:</strong> <span id="p-room"></span></div>
+                <div class="profile-row"><strong>Budget:</strong> <span id="p-budget"></span></div>
+                <div class="profile-row"><strong>Move-In:</strong> <span id="p-move"></span></div>
+                <div class="profile-row"><strong>Schedule:</strong> <span id="p-schedule"></span></div>
+                <div class="profile-row"><strong>Cleanliness:</strong> <span id="p-clean"></span></div>
+                <div class="profile-row"><strong>Lifestyle:</strong> <span id="p-life"></span></div>
+                <div class="profile-row"><strong>Interests:</strong> <span id="p-interests"></span></div>
+                <div class="profile-row"><strong>About Me:</strong> <span id="p-about"></span></div>
+            </section>
+
+            <!-- Documents & Uploads Container -->
+            <section class="card">
+                <h2>Documents &amp; Uploads</h2>
+                <p style="font-size: 13px; color: #555; margin-top: 0;">Store housing agreements, roommate contracts, or student ID verification.</p>
+                <input type="file" id="doc-upload-input" class="mini-input" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg">
+                <button class="connect-btn" style="width: 100%; margin-top: 0;" onclick="uploadDocument()">Upload Document</button>
+                <div id="doc-list" style="margin-top: 12px;"></div>
+            </section>
+
+              <!-- Calendar / Important Dates Container -->
+            <section class="card">
+                <h2>Housing &amp; Move-In Calendar</h2>
+                <div class="calendar-header">
+                    <button type="button" class="cal-nav-btn" onclick="changeMonth(-1)">&lsaquo;</button>
+                    <span id="cal-month-label">Month Year</span>
+                    <button type="button" class="cal-nav-btn" onclick="changeMonth(1)">&rsaquo;</button>
+                </div>
+                <div class="calendar-grid" id="calendar-grid"></div>
+
+                <input type="date" id="event-date" class="mini-input" aria-label="Event Date">
+                <input type="text" id="event-title" class="mini-input" aria-label="Event Title" placeholder="Click a day above or type an event...">
+                <button type="button" class="connect-btn" style="width: 100%; margin-top: 0;" onclick="addCalendarEvent()">Add Date</button>
+                <div id="calendar-list" style="margin-top: 12px;"></div>
+            </section>
+        </div>
+
+        <!-- Right Column: Roommate Matches & Matching Housing Listings -->
+        <div class="right-column">
+            <section class="card">
+                <h2>Your Top 5 Roommate Matches</h2>
+                <div class="match-grid" id="matches-container">
+                    <p>Calculating compatibility scores...</p>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Matching Housing Listings</h2>
+                <div id="housing-map"></div>
+                <div class="match-grid" id="listings-container">
+                    <p>Finding suitable dorms &amp; apartments...</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+
+           <script>
+        const API_BASE = "http://127.0.0.1:5001";
+
+        function loadLeafletAndInitMap(callback) {
+            const base = "https://unpkg.com";
+            const pkgPath = "/leaflet@1.9.4/dist/";
+
+            const css = document.createElement("link");
+            css.rel = "stylesheet";
+            css.href = base + pkgPath + "leaflet.css";
+            document.head.appendChild(css);
+
+            const script = document.createElement("script");
+            script.src = base + pkgPath + "leaflet.js";
+            script.onload = callback;
+            script.onerror = () => console.error("Failed to load Leaflet library");
+            document.head.appendChild(script);
+        }
+
+        window.addEventListener("DOMContentLoaded", function() {
+            const userId = localStorage.getItem("user_id");
+
+            if (!userId) {
+                window.location.href = "sign-up.html";
+                return;
+            }
+
+            // Initialize saved Documents & Calendar items for this user
+            renderDocuments();
+            renderCalendar();
+
+            // 1. Load Student's Own Profile Data
+            fetch(`${API_BASE}/api/get_profile?user_id=${encodeURIComponent(userId)}`)
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === "success") {
+                    const u = data.profile;
+                    document.getElementById("profile-name").innerText = u.full_name || u.email;
+                    document.getElementById("p-id").innerText = u.student_id || "Not set";
+                    document.getElementById("p-major").innerText = u.major || "N/A";
+                    document.getElementById("p-year").innerText = u.academic_year || "N/A";
+                    document.getElementById("p-demo").innerText = `${u.age || "-"} / ${u.gender || "-"}`;
+                    document.getElementById("p-room").innerText = u.room_preference || "N/A";
+                    document.getElementById("p-budget").innerText = u.budget ? `$${u.budget}/mo` : "N/A";
+                    document.getElementById("p-move").innerText = u.move_in_date || "N/A";
+                    document.getElementById("p-schedule").innerText = u.schedule || "N/A";
+                    document.getElementById("p-clean").innerText = u.cleanliness ? `${u.cleanliness} / 5` : "N/A";
+                    document.getElementById("p-life").innerText = `Smoker: ${u.smoker || "-"} | Pets: ${u.pets || "-"} | Car: ${u.car || "-"}`;
+                    document.getElementById("p-interests").innerText = u.interests || "None listed";
+                    document.getElementById("p-about").innerText = u.about_me || "None listed";
+                } else {
+                    document.getElementById("profile-name").innerText = data.message || "Profile not found";
+                }
+            })
+            .catch(err => {
+                console.error("Profile fetch error:", err);
+                document.getElementById("profile-name").innerText = "Error loading profile";
+            });
+
+            // 2. Load Top 5 Ranked Roommate Matches
+            fetch(`${API_BASE}/api/find_matches?user_id=${encodeURIComponent(userId)}`)
+            .then(res => res.json())
+            .then(data => {
+                const container = document.getElementById("matches-container");
+                container.innerHTML = "";
+
+                if (data.status === "success" && data.matches.length > 0) {
+                    const topFiveMatches = data.matches.slice(0, 5);
+
+                    topFiveMatches.forEach(m => {
+                        const tagsHtml = (m.reasons && m.reasons.length > 0)
+                            ? m.reasons.map(r => `<span class="match-tag">&#10003; ${r}</span>`).join("")
+                            : `<span class="match-tag">Potential Match</span>`;
+
+                        const subject = encodeURIComponent("DormMate Match - Ocean Bay University");
+                        const body = encodeURIComponent(`Hi ${m.full_name},\n\nWe got a ${m.match_score}% compatibility match on DormMate! Would you like to connect about rooming together?\n`);
+
+                        container.innerHTML += `
+                            <div class="match-card">
+                                <span class="score-badge">${m.match_score}% Match</span>
+                                <h3 style="margin-top:0; max-width:68%;">${m.full_name}</h3>
+                                <p><strong>Major:</strong> ${m.major || "N/A"} (${m.academic_year || "Student"})</p>
+                                <p><strong>Room Pref:</strong> ${m.room_preference || "Any"}</p>
+                                <p><strong>Schedule:</strong> ${m.schedule || "N/A"}</p>
+                                <p><strong>Budget:</strong> $${m.budget || "N/A"}/mo</p>
+                                <p style="font-size:13px; color:#555;"><em>"${m.interests || "No interests listed"}"</em></p>
+                                <div class="tag-list">${tagsHtml}</div>
+                                <a class="connect-btn" href="mailto:${m.email}?subject=${subject}&body=${body}">Connect (${m.email})</a>
+                            </div>
+                        `;
+                    });
+                } else {
+                    container.innerHTML = "<p>Complete your questionnaire in Edit Profile to see your roommate matches!</p>";
+                }
+            })
+            .catch(err => {
+                console.error("Matches fetch error:", err);
+                document.getElementById("matches-container").innerHTML = "<p>Unable to load roommate matches.</p>";
+            });
+
+
+                        // 3. Load Leaflet, Initialize Map, and Load Matching Housing Listings
+            loadLeafletAndInitMap(function() {
+                const campusCoords = [41.8240, -71.4128];
+                let housingMap = null;
+
+                try {
+                    if (typeof L !== "undefined") {
+                        housingMap = L.map("housing-map").setView(campusCoords, 13);
+
+                        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                            attribution: "&copy; OpenStreetMap contributors"
+                        }).addTo(housingMap);
+
+                        L.marker(campusCoords)
+                            .addTo(housingMap)
+                            .bindPopup("<strong>Ocean Bay University</strong><br>Main Campus")
+                            .openPopup();
+                    }
+                } catch (mapErr) {
+                    console.error("Map initialization failed:", mapErr);
+                }
+
+                fetch(`${API_BASE}/api/matching_listings?user_id=${encodeURIComponent(userId)}`)
+                .then(res => res.json())
+                .then(data => {
+                    const container = document.getElementById("listings-container");
+                    container.innerHTML = "";
+
+                    if (data.status === "success" && data.listings.length > 0) {
+                        const bounds = [campusCoords];
+
+                        data.listings.forEach((h, i) => {
+                            container.innerHTML += `
+                                <div class="match-card">
+                                    <span class="rent-badge">$${h.monthly_rent}/mo</span>
+                                    <h3 style="margin-top:0; max-width:68%;">${h.listing_name}</h3>
+                                    <p><strong>Type:</strong> ${h.housing_type} (${h.room_type})</p>
+                                    <p><strong>Address:</strong> ${h.address}</p>
+                                    <p><strong>Availability:</strong> ${h.availability}</p>
+                                    <p style="font-size:13px; color:#555;">Posted by: ${h.posted_by} (${h.contact_email})</p>
+                                </div>
+                            `;
+
+                            const lat = campusCoords[0] + (i + 1) * 0.003;
+                            const lon = campusCoords[1] + (i % 2 === 0 ? 0.004 : -0.004);
+
+                            if (housingMap) {
+                                L.marker([lat, lon])
+                                    .addTo(housingMap)
+                                    .bindPopup(`
+                                        <strong>${h.listing_name}</strong><br>
+                                        $${h.monthly_rent}/mo &bull; ${h.room_type}<br>
+                                        <small>${h.address}</small>
+                                    `);
+                            }
+
+                            bounds.push([lat, lon]);
+                        });
+
+                        if (housingMap && bounds.length > 1) {
+                            housingMap.fitBounds(bounds, { padding: [35, 35] });
+                        }
+                    } else {
+                        container.innerHTML = "<p>No housing listings match your current room type and budget preferences.</p>";
+                    }
+                })
+                .catch(err => {
+                    console.error("Listings fetch error:", err);
+                    document.getElementById("listings-container").innerHTML = "<p>Unable to load housing listings.</p>";
+                });
+            });
+        });
+
+        // --- Documents & Uploads Handlers ---
+        function uploadDocument() {
+            const userId = localStorage.getItem("user_id");
+            const input = document.getElementById("doc-upload-input");
+            if (!input.files || input.files.length === 0) {
+                alert("Please select a file first.");
+                return;
+            }
+            const file = input.files[0];
+            const key = `dormmate_docs_${userId}`;
+            const docs = JSON.parse(localStorage.getItem(key) || "[]");
+            docs.push({
+                name: file.name,
+                date: new Date().toLocaleDateString()
+            });
+            localStorage.setItem(key, JSON.stringify(docs));
+            input.value = "";
+            renderDocuments();
+        }
+
+        function removeDocument(index) {
+            const userId = localStorage.getItem("user_id");
+            const key = `dormmate_docs_${userId}`;
+            const docs = JSON.parse(localStorage.getItem(key) || "[]");
+            docs.splice(index, 1);
+            localStorage.setItem(key, JSON.stringify(docs));
+            renderDocuments();
+        }
+
+        function renderDocuments() {
+            const userId = localStorage.getItem("user_id");
+            const container = document.getElementById("doc-list");
+            const docs = JSON.parse(localStorage.getItem(`dormmate_docs_${userId}`) || "[]");
+            if (docs.length === 0) {
+                container.innerHTML = `<p style="font-size:12px; color:#777; margin:0;">No documents uploaded yet.</p>`;
+                return;
+            }
+            container.innerHTML = docs.map((d, idx) => `
+                <div class="doc-item">
+                    <span><strong>${d.name}</strong> <small style="color:#666;">(${d.date})</small></span>
+                    <button onclick="removeDocument(${idx})" style="background:none; border:none; color:#dc3545; font-weight:bold; cursor:pointer;">&times;</button>
+                </div>
+            `).join("");
+        }
+
+           // --- Visual Monthly Housing & Move-In Calendar ---
+        let currentCalDate = new Date();
+        let selectedDateStr = "";
+
+        function changeMonth(offset) {
+            currentCalDate.setMonth(currentCalDate.getMonth() + offset);
+            renderCalendar();
+        }
+
+        function selectCalendarDay(dateStr) {
+            selectedDateStr = dateStr;
+            document.getElementById("event-date").value = dateStr;
+            document.getElementById("event-title").focus();
+            renderCalendar();
+        }
+
+        function addCalendarEvent() {
+            const userId = localStorage.getItem("user_id");
+            const dateVal = document.getElementById("event-date").value;
+            const titleVal = document.getElementById("event-title").value.trim();
+            if (!dateVal || !titleVal) {
+                alert("Please select a date on the calendar and enter an event title.");
+                return;
+            }
+            const key = `dormmate_events_${userId}`;
+            const events = JSON.parse(localStorage.getItem(key) || "[]");
+            events.push({ date: dateVal, title: titleVal });
+            events.sort((a, b) => a.date.localeCompare(b.date));
+            localStorage.setItem(key, JSON.stringify(events));
+            selectedDateStr = dateVal;
+            document.getElementById("event-title").value = "";
+            renderCalendar();
+        }
+
+        function removeCalendarEvent(index) {
+            const userId = localStorage.getItem("user_id");
+            const key = `dormmate_events_${userId}`;
+            const events = JSON.parse(localStorage.getItem(key) || "[]");
+            events.splice(index, 1);
+            localStorage.setItem(key, JSON.stringify(events));
+            renderCalendar();
+        }
+
+        function renderCalendar() {
+            const userId = localStorage.getItem("user_id");
+            const events = JSON.parse(localStorage.getItem(`dormmate_events_${userId}`) || "[]");
+            const eventDates = new Set(events.map(e => e.date));
+
+            const year = currentCalDate.getFullYear();
+            const month = currentCalDate.getMonth();
+            const monthNames = [
+                "January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"
+            ];
+            document.getElementById("cal-month-label").innerText = `${monthNames[month]} ${year}`;
+
+            const grid = document.getElementById("calendar-grid");
+            const weekdays = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+            let html = weekdays.map(d => `<div class="cal-weekday">${d}</div>`).join("");
+
+            const firstDayIndex = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            const today = new Date();
+            const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+
+            for (let i = 0; i < firstDayIndex; i++) {
+                html += `<div class="cal-day empty"></div>`;
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+                let classes = "cal-day";
+                if (dateStr === todayStr) classes += " today";
+                if (eventDates.has(dateStr)) classes += " has-event";
+                if (dateStr === selectedDateStr) classes += " selected";
+
+                html += `<div class="${classes}" onclick="selectCalendarDay('${dateStr}')">${day}</div>`;
+            }
+
+            grid.innerHTML = html;
+
+            // Render upcoming event list below the grid
+            const listContainer = document.getElementById("calendar-list");
+            if (events.length === 0) {
+                listContainer.innerHTML = `<p style="font-size:12px; color:#777; margin:0;">Click any day on the calendar to schedule a tour or move-in date.</p>`;
+                return;
+            }
+            listContainer.innerHTML = events.map((ev, idx) => `
+                <div class="event-item">
+                    <span><strong>${ev.date}:</strong> ${ev.title}</span>
+                    <button type="button" onclick="removeCalendarEvent(${idx})" style="background:none; border:none; color:#dc3545; font-weight:bold; cursor:pointer;">&times;</button>
+                </div>
+            `).join("");
+        }
+
+        function logout() {
+            localStorage.removeItem("user_id");
+            localStorage.removeItem("user_email");
+            localStorage.removeItem("profile_completed");
+            window.location.href = "sign-up.html";
+        }
+    </script>
+
+<footer class="site-footer">© 2026 Ocean Bay University | DormMate</footer>
+</body>
+</html>
+
+

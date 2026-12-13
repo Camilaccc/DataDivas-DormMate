@@ -6,7 +6,6 @@
     <title>Dormmate Finder - Ocean Bay University</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        /* Form container styling to keep everything clean and centered on the screen */
         .form-container {
             max-width: 600px;
             margin: 40px auto;
@@ -27,6 +26,7 @@
         }
         .form-group input[type="text"],
         .form-group input[type="email"],
+        .form-group input[type="tel"],
         .form-group input[type="number"],
         .form-group input[type="date"],
         .form-group select,
@@ -62,153 +62,277 @@
         }
     </style>
 </head>
-<body>
 
-     <header>
+<body class="dormmate-bg">
+    <img src="DormMate.png" alt="" style="position: fixed; top: 60%; left: 50%; transform: translate(-50%, -50%); width: 75vw; height: 85vh; object-fit: cover; opacity: 0.15; z-index: 0; pointer-events: none;">
+
+    <header>
         <div class="logo-container">
             <div class="logo-box">OBU</div>
             <div class="logo">Ocean Bay University</div>
         </div>
 
         <nav>
-            <a href="index.html">Home</a>
+            <a href="school.html">Home</a>
             <a href="#">About</a>
             <a href="#">Admissions</a>
             <a href="#">Academics</a>
             <a href="#">Students</a>
-            <a href="#">Housing</a>
-            <a href="edit-profile.html">Dormmate</a>
+            <a href="housing.html">Housing</a>
+            <a href="dashboard.html">Dashboard</a>
         </nav>
-     </header>
+    </header>
 
-     <main>
-         <!-- Centered main title -->
-         <h1 style="text-align: center; margin-top: 30px;">Welcome to Find Your Dormmate</h1>
+    <main style="position: relative; z-index: 1;">
+        <h1 style="text-align: center; margin-top: 30px;">Complete Your DormMate Profile</h1>
 
-         <!-- Main Form Wrapper containing all Spreadsheet Fields -->
-         <div class="form-container">
-             <form action="account-created.html" method="get">
+        <div class="form-container">
+            <form id="profile-form">
 
-                 <!-- 1. Student ID -->
-                 <div class="form-group">
-                     <label for="student_id">Student ID</label>
-                     <input type="text" id="student_id" name="student_id" required placeholder="e.g. 123456">
-                 </div>
+                <!-- 1. Student ID -->
+                <div class="form-group">
+                    <label for="student_id">Student ID</label>
+                    <input type="text" id="student_id" name="student_id" required placeholder="e.g. R021">
+                </div>
 
-                 <!-- 2. Name -->
-                 <div class="form-group">
-                     <label for="name">Full Name</label>
-                     <input type="text" id="name" name="name" required placeholder="John Doe">
-                 </div>
+                <!-- 2. Name -->
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required placeholder="John Doe">
+                </div>
 
-                 <!-- 3. Email -->
-                 <div class="form-group">
-                     <label for="email">OBU Email Address</label>
-                     <input type="email" id="email" name="email" required placeholder="jdoe@oceanbay.edu">
-                 </div>
+                <!-- 3. Email -->
+                <div class="form-group">
+                    <label for="email">OBU Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="jdoe@oceanbay.edu">
+                </div>
 
-                 <!-- 4. Age -->
-                 <div class="form-group">
-                     <label for="age">Age</label>
-                     <input type="number" id="age" name="age" min="17" max="99" required>
-                 </div>
+                <!-- Phone Number & Date of Birth (student_user table) -->
+                <div class="form-group">
+                    <label for="phone_number">Phone Number</label>
+                    <input type="tel" id="phone_number" name="phone_number" placeholder="401-555-0199">
+                </div>
 
-                 <!-- 5. Gender -->
-                 <div class="form-group">
-                     <label for="gender">Gender</label>
-                     <select id="gender" name="gender" required>
-                         <option value="">Select Gender</option>
-                         <option value="Male">Male</option>
-                         <option value="Female">Female</option>
-                         <option value="Non-Binary">Non-Binary</option>
-                         <option value="Other">Prefer not to say</option>
-                     </select>
-                 </div>
+                <div class="form-group">
+                    <label for="date_of_birth">Date of Birth</label>
+                    <input type="date" id="date_of_birth" name="date_of_birth">
+                </div>
 
-                 <!-- 6. Major -->
-                 <div class="form-group">
-                     <label for="major">Major / Field of Study</label>
-                     <input type="text" id="major" name="major" required placeholder="Computer Science">
-                 </div>
+                <!-- 4. Age -->
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" name="age" min="17" max="99" required>
+                </div>
 
-                 <!-- 7. Preferred Room Type -->
-                 <div class="form-group">
-                     <label for="room_type">Preferred Room Type</label>
-                     <select id="room_type" name="room_type" required>
-                         <option value="">Select Room Type</option>
-                         <option value="Single">Single Room</option>
-                         <option value="Double">Double (Shared)</option>
-                         <option value="Triple">Triple (Shared)</option>
-                         <option value="Suite">Suite Style</option>
-                     </select>
-                 </div>
+                <!-- 5. Gender -->
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender" name="gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="M">Male</option>
+                        <option value="F">Female</option>
+                        <option value="Non-Binary">Non-Binary</option>
+                        <option value="Other">Prefer not to say</option>
+                    </select>
+                </div>
 
-                 <!-- 8. Budget -->
-                 <div class="form-group">
-                     <label for="budget">Budget ($ / month limit)</label>
-                     <input type="number" id="budget" name="budget" min="0" step="50" required placeholder="e.g. 800">
-                 </div>
+                <!-- 6. Major & Academic Year -->
+                <div class="form-group">
+                    <label for="major">Major / Field of Study</label>
+                    <input type="text" id="major" name="major" required placeholder="Computer Science">
+                </div>
 
-                 <!-- 9. Move In Date -->
-                 <div class="form-group">
-                     <label for="move_in">Expected Move-In Date</label>
-                     <input type="date" id="move_in" name="move_in" required>
-                 </div>
+                <div class="form-group">
+                    <label for="academic_year">Academic Year</label>
+                    <select id="academic_year" name="academic_year" required>
+                        <option value="">Select Academic Year</option>
+                        <option value="Freshman">Freshman</option>
+                        <option value="Sophomore">Sophomore</option>
+                        <option value="Junior">Junior</option>
+                        <option value="Senior">Senior</option>
+                        <option value="Graduate">Graduate</option>
+                    </select>
+                </div>
+                <!-- 7. Preferred Room Type -->
+                <div class="form-group">
+                    <label for="room_type">Preferred Room Type</label>
+                    <select id="room_type" name="room_type" required>
+                        <option value="">Select Room Type</option>
+                        <option value="Single">Single (Single room, Up to 2 persons)</option>
+                        <option value="Shared">Two Bedrooms (Two bedroom, Shared)</option>
+                        <option value="Three Bedrooms">Three Bedrooms (Three bedroom, Shared)</option>
+                        <option value="Four +">Four + (Four +, Group Style)</option>
+                    </select>
+                </div>
 
-                 <!-- 12. Cleanliness (1-5 slider) -->
-                 <div class="form-group">
-                     <label for="cleanliness">Cleanliness Rating (1 = Laid back, 5 = Very Clean)</label>
-                     <select id="cleanliness" name="cleanliness" required>
-                         <option value="1">1 - Very Messy / Laid Back</option>
-                         <option value="2">2 - Mostly Casual</option>
-                         <option value="3">3 - Average Cleanliness</option>
-                         <option value="4">4 - Neat and Tidy</option>
-                         <option value="5">5 - Spotless / Neat Freak</option>
-                     </select>
-                 </div>
+                <!-- 8. Budget -->
+                <div class="form-group">
+                    <label for="budget">Budget ($ / month limit)</label>
+                    <input type="number" id="budget" name="budget" min="0" step="50" required placeholder="e.g. 700">
+                </div>
 
-                 <!-- 14. Schedule Selection -->
-                 <div class="form-group">
-                     <label for="schedule">Daily Lifestyle Schedule</label>
-                     <select id="schedule" name="schedule" required>
-                         <option value="">Select your schedule</option>
-                         <option value="Early Bird">Early Bird (Morning Person)</option>
-                         <option value="Night Owl">Night Owl (Up Late)</option>
-                         <option value="Flexible">Flexible / Mixed Schedule</option>
-                     </select>
-                 </div>
+                <!-- 9. Move In Date -->
+                <div class="form-group">
+                    <label for="move_in">Expected Move-In Date</label>
+                    <input type="date" id="move_in" name="move_in" required>
+                </div>
 
-                 <!-- Lifestyle Toggle Options (10. Smoker, 11. Pets, 15. Car) -->
-                 <div class="form-group">
-                     <label>Lifestyle Factors</label>
+                <!-- 10. Cleanliness -->
+                <div class="form-group">
+                    <label for="cleanliness">Cleanliness Rating (1 = Laid back, 5 = Very Clean)</label>
+                    <select id="cleanliness" name="cleanliness" required>
+                        <option value="1">1 - Very Messy / Laid Back</option>
+                        <option value="2">2 - Mostly Casual</option>
+                        <option value="3">3 - Average Cleanliness</option>
+                        <option value="4">4 - Neat and Tidy</option>
+                        <option value="5">5 - Spotless / Neat Freak</option>
+                    </select>
+                </div>
 
-                     <div class="checkbox-group">
-                         <input type="checkbox" id="smoker" name="smoker" value="Yes">
-                         <label for="smoker">10. Smoker (Check if yes)</label>
-                     </div>
+                <!-- 11. Schedule Selection -->
+                <div class="form-group">
+                    <label for="schedule">Daily Lifestyle Schedule</label>
+                    <select id="schedule" name="schedule" required>
+                        <option value="">Select your schedule</option>
+                        <option value="Morning classes, home weekends">Early Bird (Morning classes, home weekends)</option>
+                        <option value="Afternoon classes, home evenings">Midday / Afternoon Schedule</option>
+                        <option value="Evening classes, works mornings">Evening Classes / Works Mornings</option>
+                        <option value="Night owl, home weekends">Night Owl (Late classes / Up late)</option>
+                    </select>
+                </div>
 
-                     <div class="checkbox-group">
-                         <input type="checkbox" id="pets" name="pets" value="Yes">
-                         <label for="pets">11. Pets (Check if bringing a pet)</label>
-                     </div>
+                <!-- Lifestyle Toggle Options (12. Smoker, 13. Pets, 14. Car) -->
+                <div class="form-group">
+                    <label>Lifestyle Factors</label>
 
-                     <div class="checkbox-group">
-                         <input type="checkbox" id="car" name="car" value="Yes">
-                         <label for="car">15. Car (Check if you need campus parking)</label>
-                     </div>
-                 </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="smoker" name="smoker" value="Yes">
+                        <label for="smoker">Smoker (Check if yes)</label>
+                    </div>
 
-                 <!-- 13. Interests Paragraph Area -->
-                 <div class="form-group">
-                     <label for="interests">Interests & Hobbies</label>
-                     <textarea id="interests" name="interests" rows="3" placeholder="e.g. Video games, basketball, reading, hiking..."></textarea>
-                 </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="pets" name="pets" value="Yes">
+                        <label for="pets">Pets (Check if bringing a pet)</label>
+                    </div>
 
-                 <!-- Submission Action -->
-                 <button type="submit" class="submit-btn">Save Dormmate Profile</button>
-             </form>
-         </div>
-     </main>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="car" name="car" value="Yes">
+                        <label for="car">Car (Check if you need a parking permit)</label>
+                    </div>
+                </div>
 
+                <!-- 15. Interests & About Me -->
+                <div class="form-group">
+                    <label for="interests">Interests & Hobbies</label>
+                    <textarea id="interests" name="interests" rows="2" placeholder="e.g. Video games, basketball, reading, hiking..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="about_me">About Me (Bio for potential roommates)</label>
+                    <textarea id="about_me" name="about_me" rows="3" placeholder="Tell potential roommates a little about yourself..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Save Dormmate Profile</button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        // Pre-fill email and existing profile data if the student is already logged in
+        window.addEventListener("DOMContentLoaded", function () {
+            const userId = localStorage.getItem("user_id");
+            const savedEmail = localStorage.getItem("user_email");
+
+            if (savedEmail) {
+                document.getElementById("email").value = savedEmail;
+            }
+
+            if (userId) {
+                fetch("http://localhost:5001/api/get_profile?user_id=" + encodeURIComponent(userId))
+                .then(res => res.json())
+                .then(data => {
+                    if (data.status === "success" && data.profile) {
+                        const u = data.profile;
+                        if (u.student_id) document.getElementById("student_id").value = u.student_id;
+                        if (u.full_name) document.getElementById("name").value = u.full_name;
+                        if (u.email) document.getElementById("email").value = u.email;
+                        if (u.phone_number) document.getElementById("phone_number").value = u.phone_number;
+                        if (u.date_of_birth) document.getElementById("date_of_birth").value = u.date_of_birth;
+                        if (u.age) document.getElementById("age").value = u.age;
+                        if (u.gender) document.getElementById("gender").value = u.gender;
+                        if (u.major) document.getElementById("major").value = u.major;
+                        if (u.academic_year) document.getElementById("academic_year").value = u.academic_year;
+                        if (u.room_preference) document.getElementById("room_type").value = u.room_preference;
+                        if (u.budget) document.getElementById("budget").value = u.budget;
+                        if (u.move_in_date) document.getElementById("move_in").value = u.move_in_date;
+                        if (u.cleanliness) document.getElementById("cleanliness").value = u.cleanliness;
+                        if (u.schedule) document.getElementById("schedule").value = u.schedule;
+                        if (u.interests) document.getElementById("interests").value = u.interests;
+                        if (u.about_me) document.getElementById("about_me").value = u.about_me;
+                        document.getElementById("smoker").checked = (u.smoker === "Yes");
+                        document.getElementById("pets").checked = (u.pets === "Yes");
+                        document.getElementById("car").checked = (u.car === "Yes");
+                    }
+                })
+                .catch(err => console.error("Could not pre-load profile:", err));
+            }
+        });
+
+        // Submit form to /api/save_profile
+        document.getElementById("profile-form").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const userId = localStorage.getItem("user_id");
+            const emailVal = document.getElementById("email").value;
+
+            if (!userId && !emailVal) {
+                alert("Please log in or enter your OBU Email Address above so we can save your profile.");
+                return;
+            }
+
+            const payload = {
+                user_id: userId,
+                email: emailVal,
+                student_id: document.getElementById("student_id").value,
+                full_name: document.getElementById("name").value,
+                phone_number: document.getElementById("phone_number").value,
+                date_of_birth: document.getElementById("date_of_birth").value,
+                age: document.getElementById("age").value,
+                gender: document.getElementById("gender").value,
+                major: document.getElementById("major").value,
+                academic_year: document.getElementById("academic_year").value,
+                room_preference: document.getElementById("room_type").value,
+                budget: document.getElementById("budget").value,
+                move_in_date: document.getElementById("move_in").value,
+                cleanliness: document.getElementById("cleanliness").value,
+                schedule: document.getElementById("schedule").value,
+                interests: document.getElementById("interests").value,
+                about_me: document.getElementById("about_me").value,
+                smoker: document.getElementById("smoker").checked ? "Yes" : "No",
+                pets: document.getElementById("pets").checked ? "Yes" : "No",
+                car: document.getElementById("car").checked ? "Yes" : "No"
+            };
+
+            fetch("http://localhost:5001/api/save_profile", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            })
+            .then(response => response.json())
+            .then(data => {
+               if (data.status === "success") {
+                    localStorage.setItem("profile_completed", "true");
+                    window.location.href = "account-created.html";
+                } else {
+                    alert("Profile Saving Error: " + data.message);
+                }
+            })
+            .catch(error => {
+                console.error("Network Error:", error);
+                alert("Could not connect to PyCharm. Make sure app.py is running on port 5001!");
+            });
+        });
+    </script>
+<footer class="site-footer">© 2026 Ocean Bay University | DormMate</footer>
 </body>
 </html>

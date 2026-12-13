@@ -40,8 +40,36 @@ nav a {
 }
 
 .hero {
-    background-image: url(images/pexels-mohamed-b-2151113020-31624515.jpg);
+    background-image: url("/images/pexels-mohamed-b-2151113020-31624515.jpg");
     background-size: cover;
     background-position: center;
     min-height: calc(100vh - 90px);
+}
+/* Faint centered DormMate logo watermark */
+html, body.dormmate-bg {
+    background-color: transparent !important;
+    position: relative;
+    min-height: 100vh;
+}
+
+body.dormmate-bg::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: url('./DormMate.png');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 550px auto;
+    opacity: 0.12;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Keep header and form/dashboard containers above the watermark */
+header, main, .form-container, .dashboard-container {
+    position: relative;
+    z-index: 1;
 }

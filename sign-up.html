@@ -72,7 +72,6 @@
             background-color: #004085;
         }
 
-        /*  TOGGLE DESIGN STYLES */
         .auth-toggle-container {
             text-align: center;
             margin-top: 25px;
@@ -90,9 +89,14 @@
             text-decoration: underline;
         }
     </style>
+
+
 </head>
 
-<body>
+<body class="dormmate-bg">
+<img src="DormMate.png" alt="" style="position: fixed; top: 60%; left: 50%; transform: translate(-50%, -50%); width: 75vw; height: 85vh; object-fit: cover; opacity: 0.15; z-index: 0; pointer-events: none;">
+
+
     <header>
         <div class="logo-container">
             <div class="logo-box">OBU</div>
@@ -105,25 +109,26 @@
             <a href="#">Admissions</a>
             <a href="#">Academics</a>
             <a href="#">Students</a>
-            <a href="#">Housing</a>
-            <a href="sign-up.html">DormMate</a>
+            <a href="housing.html">Housing</a>
+            <a href="school.html">Contact Us!</a>
         </nav>
     </header>
 
-    <main>
+    <main style="position: relative; z-index: 1;">
         <div class="form-container">
 
-            <!--SIGN UP  -->
+            <!-- SIGN UP VIEW -->
             <div id="signup-section-view">
                 <h1>Welcome to DormMate!</h1>
 
                 <form id="signup-form">
-                    <label for="username">Create Username</label>
+                    <label for="username">School Email</label>
                     <input
-                        type="text"
+                        type="email"
                         id="username"
                         name="username"
-                        autocomplete="username"
+                        placeholder="Enter your school email"
+                        autocomplete="email"
                         required
                     >
 
@@ -132,9 +137,17 @@
                         type="password"
                         id="password"
                         name="password"
+                        placeholder="Create a password"
                         autocomplete="new-password"
+                        minlength="9"
+                        pattern="(?=.*[A-Z])(?=.*[!@#$%^&*]).{9,}"
+                        title="Password must be at least 9 characters long and include at least 1 uppercase letter and 1 special character (!@#$%^&*)."
                         required
                     >
+                    <small style="display: block; margin-top: -14px; margin-bottom: 16px; color: #555; font-size: 12px;">
+                        *Must be at least 9 characters with 1 uppercase letter and 1 special character (!@#$%^&*).
+                    </small>
+
 
                     <label class="show-password" for="show-password">
                         <input type="checkbox" id="show-password">
@@ -145,7 +158,7 @@
                 </form>
             </div>
 
-            <!-- RETURNING USER LOGIN Form -->
+            <!-- RETURNING USER LOGIN VIEW -->
             <div id="login-section-view" style="display: none;">
                 <h1>Log In to DormMate</h1>
 
@@ -169,55 +182,101 @@
     </main>
 
     <script>
+    const password = document.getElementById("password");
+    const checkbox = document.getElementById("show-password");
 
-        const password = document.getElementById("password");
-        const checkbox = document.getElementById("show-password");
+    checkbox.addEventListener("change", function () {
+        password.type = checkbox.checked ? "text" : "password";
+    });
 
-        checkbox.addEventListener("change", function () {
-            password.type = checkbox.checked ? "text" : "password";
-        });
+    // --- 1. SIGN UP SUBMISSION CODE ---
+    document.getElementById("signup-form").addEventListener("submit", function (event) {
+        event.preventDefault();
 
-        document.getElementById("signup-form")
-            .addEventListener("submit", function (event) {
-                event.preventDefault();
-                window.location.href = "edit-profile.html";
-            });
+        const emailVal = document.getElementById("username").value;
+        const passwordVal = document.getElementById("password").value;
 
-        // ---Redirect LOG IN NAVIGATION  ---
-        document.getElementById("login-form")
-            .addEventListener("submit", function (event) {
-                event.preventDefault();
-                window.location.href = "index.html";
-            });
-
-        // ---  TOGGLE LOGIC ---
-        function runToggleEngine() {
-            document.getElementById('toggle-auth-view').addEventListener('click', function(e) {
-                e.preventDefault();
-
-                const signupSection = document.getElementById('signup-section-view');
-                const loginSection = document.getElementById('login-section-view');
-                const promptText = document.getElementById('prompt-text');
-
-                if (loginSection.style.display === 'none') {
-                    // Hide registration layout smoothly, switch to login
-                    signupSection.style.display = 'none';
-                    loginSection.style.display = 'block';
-                    promptText.innerHTML = 'Need an account? <a href="#" id="toggle-auth-view">Sign Up Here</a>';
-                } else {
-                    // Bring registration fields right back, hide login card
-                    signupSection.style.display = 'block';
-                    loginSection.style.display = 'none';
-                    promptText.innerHTML = 'Already have an account? <a href="#" id="toggle-auth-view">Log In Here</a>';
-                }
-
-                // Re-execute listener mapping to accommodate innerHTML restructuring
-                runToggleEngine();
-            });
+         const passwordRegex = /^(?=.*[A-Z])(?=.*[!@#$%^&*]).{9,}$/;
+        if (!passwordRegex.test(passwordVal)) {
+            alert("Password must be at least 9 characters long and include at least one uppercase letter and one special character (!@#$%^&*).");
+            return;
         }
 
-        // Boot system execution
-        runToggleEngine();
+        fetch("http://localhost:5001/api/signup", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: emailVal, password: passwordVal })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === "success") {
+                // Save user_id & email so edit-profile.html and dashboard.html know who signed up!
+                localStorage.setItem("user_id", data.user_id);
+                localStorage.setItem("user_email", data.email);
+                window.location.href = "edit-profile.html";
+            } else {
+                alert("Error: " + data.message);
+            }
+        })
+        .catch(error => {
+            console.error("Error connecting to server:", error);
+            alert("Could not connect to PyCharm. Make sure app.py is running on port 5001!");
+        });
+    });
+
+    // --- 2. LOG IN SUBMISSION CODE ---
+    document.getElementById("login-form").addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const emailVal = document.getElementById("login-email").value;
+        const passwordVal = document.getElementById("login-password").value;
+
+        fetch("http://localhost:5001/api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: emailVal, password: passwordVal })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === "success") {
+                // Save user_id & email so dashboard.html loads their profile, matches, and listings!
+                localStorage.setItem("user_id", data.user_id);
+                localStorage.setItem("user_email", data.email);
+                window.location.href = "dashboard.html";
+            } else {
+                alert("Login failed: " + data.message);
+            }
+        })
+        .catch(error => {
+            console.error("Error:", error);
+            alert("Could not connect to PyCharm. Make sure app.py is running on port 5001!");
+        });
+    });
+
+    // --- TOGGLE LOGIC ---
+    function runToggleEngine() {
+        document.getElementById('toggle-auth-view').addEventListener('click', function(e) {
+            e.preventDefault();
+
+            const signupSection = document.getElementById('signup-section-view');
+            const loginSection = document.getElementById('login-section-view');
+            const promptText = document.getElementById('prompt-text');
+
+            if (loginSection.style.display === 'none') {
+                signupSection.style.display = 'none';
+                loginSection.style.display = 'block';
+                promptText.innerHTML = 'Need an account? <a href="#" id="toggle-auth-view">Sign Up Here</a>';
+            } else {
+                signupSection.style.display = 'block';
+                loginSection.style.display = 'none';
+                promptText.innerHTML = 'Already have an account? <a href="#" id="toggle-auth-view">Log In Here</a>';
+            }
+            runToggleEngine();
+        });
+    }
+
+    runToggleEngine();
     </script>
+<footer class="site-footer">© 2026 Ocean Bay University | DormMate</footer>
 </body>
 </html>

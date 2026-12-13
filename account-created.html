@@ -24,6 +24,8 @@
             display: flex;
             align-items: center;
             gap: 12px;
+            position: relative;
+            z-index: 1;
         }
 
         .logo-box {
@@ -49,6 +51,8 @@
             justify-content: center;
             align-items: center;
             padding: 40px 20px;
+            position: relative;
+            z-index: 1;
         }
 
         .confirmation {
@@ -105,6 +109,8 @@
             color: white;
             text-align: center;
             padding: 18px;
+            position: relative;
+            z-index: 1;
         }
 
         @media (max-width: 500px) {
@@ -124,6 +130,7 @@
 </head>
 
 <body>
+    <img src="DormMate.png" alt="" style="position: fixed; top: 60%; left: 50%; transform: translate(-50%, -50%); width: 75vw; height: 85vh; object-fit: cover; opacity: 0.15; z-index: 0; pointer-events: none;">
 
     <header>
         <div class="logo-box">OBU</div>
@@ -131,12 +138,12 @@
     </header>
 
     <main>
-        <section class="confirmation">
-            <div class="checkmark">&#10003;</div>
+        <section class="confirmation" id="confirmation-box" style="display: none;">
+            <div class="checkmark">✓</div>
 
             <h1>Account Created Successfully!</h1>
 
-            <p>
+            <p id="welcome-msg">
                 Welcome to Dorm Mate!
                 Your profile and roommate questionnaire
                 have been completed.
@@ -147,7 +154,7 @@
                 your ideal roommate.
             </p>
 
-            <a href="index.html" class="button">
+            <a href="dashboard.html" class="button">
                 Continue to Dorm Mate
             </a>
         </section>
@@ -157,5 +164,42 @@
         &copy; 2026 Ocean Bay University | Dorm Mate
     </footer>
 
+    <script>
+        window.addEventListener("DOMContentLoaded", function () {
+            const userId = localStorage.getItem("user_id");
+            const profileCompleted = localStorage.getItem("profile_completed");
+
+            // 1. Block access if not logged in
+            if (!userId) {
+                window.location.href = "sign-up.html";
+                return;
+            }
+
+            // 2. Block access if edit-profile.html was not completed
+            if (profileCompleted !== "true") {
+                window.location.href = "edit-profile.html";
+                return;
+            }
+
+            // 3. Verify profile exists in MySQL before revealing confirmation
+            fetch("http://localhost:5001/api/get_profile?user_id=" + encodeURIComponent(userId))
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === "success" && data.profile && data.profile.full_name) {
+                    document.getElementById("welcome-msg").innerText =
+                        `Welcome to Dorm Mate, ${data.profile.full_name}! Your profile and roommate questionnaire have been completed.`;
+                    document.getElementById("confirmation-box").style.display = "block";
+                } else {
+                    window.location.href = "edit-profile.html";
+                }
+            })
+            .catch(() => {
+                // Fallback if server check hiccups after valid submission
+                document.getElementById("confirmation-box").style.display = "block";
+            });
+        });
+    </script>
+<footer class="site-footer">© 2026 Ocean Bay University | DormMate</footer>
 </body>
 </html>
+

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimonials | Dorm Mate</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f0f5fa;
+            color: #102b50;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: navy;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-box {
+            width: 50px;
+            height: 50px;
+            border: 2px solid gold;
+            color: gold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .university-name {
+            color: gold;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .header-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .header-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .header-links a:hover {
+            color: gold;
+        }
+
+        main {
+            flex: 1;
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 50px 20px;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #102b50;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #4c5d70;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            text-align: left;
+            margin-bottom: 40px;
+        }
+
+        .testimonial-card {
+            background-color: white;
+            padding: 30px 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-top: 4px solid navy;
+        }
+
+        .stars {
+            color: #d4a017;
+            font-size: 18px;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+        }
+
+        .quote {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #4c5d70;
+            margin: 0 0 20px;
+            font-style: italic;
+        }
+
+        .student-info {
+            border-top: 1px solid #e6edf5;
+            padding-top: 15px;
+        }
+
+        .student-name {
+            font-weight: bold;
+            font-size: 16px;
+            color: #102b50;
+            margin: 0;
+        }
+
+        .student-meta {
+            font-size: 13px;
+            color: #4c5d70;
+            margin: 4px 0 0;
+        }
+
+        .cta-box {
+            background-color: white;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .cta-box h2 {
+            margin: 0 0 10px;
+            font-size: 22px;
+            color: #102b50;
+        }
+
+        .cta-box p {
+            margin: 0 0 20px;
+            color: #4c5d70;
+            font-size: 15px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 13px 25px;
+            background-color: navy;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background-color: #234b78;
+        }
+
+        footer {
+            background-color: navy;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+
+            .university-name {
+                font-size: 20px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <img src="DormMate.png" alt="" style="position: fixed; top: 60%; left: 50%; transform: translate(-50%, -50%); width: 75vw; height: 85vh; object-fit: cover; opacity: 0.15; z-index: 0; pointer-events: none;">
+
+    <header>
+        <div class="brand-group">
+            <div class="logo-box">OBU</div>
+            <div class="university-name">Ocean Bay University</div>
+        </div>
+        <nav class="header-links">
+            <a href="index.html">Home</a>
+            <a href="sign-up.html">Sign Up</a>
+            <a href="school.html">Contact Us</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Student Testimonials</h1>
+        <p class="subtitle">
+            See how Ocean Bay University students are finding compatible roommates and building great dorm experiences with Dorm Mate.
+        </p>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div>
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">
+                        "I was super nervous about random roommate matching freshman year. Dorm Mate paired me with someone who had the exact same study schedule and sleep habits—we're still best friends!"
+                    </p>
+                </div>
+                <div class="student-info">
+                    <p class="student-name">Maya Lin</p>
+                    <p class="student-meta">Sophomore • Marine Biology • Thayer Street Student Lofts</p>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div>
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">
+                        "The compatibility questionnaire actually works. Within two days of completing my profile, I matched with my current roommate and we planned our whole dorm setup together."
+                    </p>
+                </div>
+                <div class="student-info">
+                    <p class="student-name">Jordan Taylor</p>
+                    <p class="student-meta">Freshman • Computer Science • HarborView Honors Residence</p>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div>
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">
+                        "As a transfer student to OBU, finding a roommate who shared my cleanliness standards and quiet hours felt impossible until I used DormMate. Couldn't recommend it more!"
+                    </p>
+                </div>
+                <div class="student-info">
+                    <p class="student-name">Elena Rodriguez</p>
+                    <p class="student-meta">Junior • Business Administration • Seaside Scholar Suites</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-box">
+            <h2>Ready to Find Your Ideal Roommate?</h2>
+            <p>Create your Dorm Mate profile today and take our compatibility questionnaire.</p>
+            <a href="index.html" class="button">Get Started</a>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 Ocean Bay University | Dorm Mate
+    </footer>
+</body>
+</html>
