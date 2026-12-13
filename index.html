@@ -3,28 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ocean Bay University</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Ocean Bay University | DormMate</title>
+    <link rel="stylesheet" href="new-style.css">
 </head>
 
 <body>
-    <header>
-        <div class="logo-container">
-            <div class="logo-box">OBU</div>
-            <div class="logo">Ocean Bay University</div>
-        </div>
-
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="#">About</a>
-            <a href="#">Admissions</a>
-            <a href="#">Academics</a>
-            <a href="#">Students</a>
+    <header class="site-header">
+        <a class="site-brand" href="school.html"><span class="site-logo">OBU</span>Ocean Bay University</a>
+        <nav aria-label="Main navigation">
+            <a href="school.html" aria-current="page">Home</a>
             <a href="housing.html">Housing</a>
-            <a href="sign-up.html">DormMate</a>
+            <a href="testimonials.html">Testimonials</a>
+            <a href="#">Resources</a>
+            <a href="school.html">Contact Us</a>
         </nav>
     </header>
 
-    <main class="hero"></main>
+    <main class="home-hero">
+        <!-- Left Side: DormMate Logo + Welcome Text -->
+        <div class="home-content">
+            <img src="DormMate.png" alt="DormMate Logo" class="hero-logo">
+            <h1>Welcome to DormMate</h1>
+            <p>Find potential roommates and explore campus housing at Ocean Bay University.</p>
+            <div class="home-actions">
+                <a class="home-primary" href="sign-up.html">Join Today!</a>
+                <a class="home-secondary" href="housing.html">Explore housing</a>
+            </div>
+        </div>
+
+        <!-- Right Side: 3 Staggered Roommate Photos -->
+        <div class="hero-collage" aria-label="College roommates">
+            <img src="land-o-lakes-inc-MdcJY5doCTo-unsplash.jpg" alt="College roommates studying together" class="collage-photo photo-1">
+            <img src="frankie-cordoba-AFJIoBcjBOg-unsplash.jpg" alt="College friends smiling together" class="collage-photo photo-2">
+            <img src="guillaume-techer-PbWiWURdGps-unsplash.jpg" alt="Students hanging out on campus" class="collage-photo photo-3">
+        </div>
+    </main>
+
+    <footer class="site-footer">© 2026 Ocean Bay University | DormMate</footer>
 </body>
 </html>
